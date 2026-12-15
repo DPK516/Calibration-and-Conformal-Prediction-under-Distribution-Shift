@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Calibration and Conformal Prediction of Classical ML Models under Distribution Shift"
+authors:
+  - family-names: Ghadei
+    given-names: Deepak Kumar
+version: 1.0.0
+date-released: 2026-12-15
+license: MIT
+repository-code: "https://github.com/DPK516/calibration-conformal-under-shift"

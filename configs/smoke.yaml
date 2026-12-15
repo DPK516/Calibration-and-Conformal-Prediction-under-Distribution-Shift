@@ -1,0 +1,16 @@
+# Small configuration used by the CI workflow and the end-to-end test.
+seeds: [0, 1]
+datasets: [breast_cancer, syn_linear]
+models: [logreg, rf, nb]
+calibrators: [none, platt, isotonic, temperature]
+conformal_methods: [lac, aps, lac_w, aps_w]
+split: {test_size: 0.30, cal_size: 0.20}
+conformal: {alpha: 0.10}
+reliability_bins: 10
+keep_fraction: 0.6
+shifts:
+  iid:          {kind: none}
+  cov_strong:   {kind: covariate, gamma: 2.0}
+  noise_strong: {kind: noise, sigma: 1.0}
+significance_level: 0.05
+bootstrap_resamples: 200

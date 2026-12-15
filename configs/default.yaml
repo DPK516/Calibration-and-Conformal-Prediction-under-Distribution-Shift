@@ -1,0 +1,37 @@
+# Full experimental configuration used for the reported results.
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+datasets:
+  - breast_cancer
+  - wine
+  - digits
+  - syn_linear
+  - syn_nonlinear
+  - syn_imbalanced
+  - syn_highdim
+  - syn_multiclass
+  - syn_noisy
+
+models: [logreg, svm, rf, gb, knn, nb]
+calibrators: [none, platt, isotonic, temperature]
+conformal_methods: [lac, aps, lac_w, aps_w]
+
+split:
+  test_size: 0.30   # held-out test fraction (before shift is applied)
+  cal_size: 0.20    # calibration fraction of the full data; the rest trains the model
+
+conformal:
+  alpha: 0.10       # target miscoverage (nominal coverage 90%)
+
+reliability_bins: 10
+keep_fraction: 0.6  # fraction of the test set retained by covariate-shift subsampling
+
+shifts:
+  iid:          {kind: none}
+  cov_mild:     {kind: covariate, gamma: 1.0}
+  cov_strong:   {kind: covariate, gamma: 2.0}
+  noise_mild:   {kind: noise, sigma: 0.5}
+  noise_strong: {kind: noise, sigma: 1.0}
+
+significance_level: 0.05
+bootstrap_resamples: 2000
