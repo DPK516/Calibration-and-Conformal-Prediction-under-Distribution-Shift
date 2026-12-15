@@ -1,7 +1,7 @@
 # Calibration and Conformal Prediction of Classical ML Models under Distribution Shift
 
 Can you trust a classical model's confidence when the data shift? This repository studies
-that question with **classical machine learning only** (no deep learning): six classifiers,
+that question with **classical machine learning only** : six classifiers,
 three post-hoc calibrators, four split-conformal methods, five shift conditions, nine
 datasets and ten random splits, analysed with Friedman + Nemenyi tests.
 
@@ -57,21 +57,21 @@ calibration-conformal-under-shift/
 ## Quick start
 
 ```bash
-python -m venv .venv && source .venv/bin/activate     # optional
+python -m venv .venv && source .venv/bin/activate     
 pip install -r requirements.txt
 pip install -e .
 
-make test        # 34 tests
-make smoke       # fast end-to-end run on the small configuration
-make all         # full study: experiments -> tables -> figures (about 3 minutes on one core)
+make test        
+make smoke       
+make all         
 ```
 
 Equivalent explicit commands:
 
 ```bash
-python scripts/run_experiments.py --n-jobs 4      # results/*.csv (finished datasets are cached in results/raw)
-python scripts/analyze_results.py                 # results/tables/*.csv and results/tables.md
-python scripts/make_figures.py                    # figures/*.png
+python scripts/run_experiments.py --n-jobs 4      
+python scripts/analyze_results.py                 
+python scripts/make_figures.py                    
 ```
 
 Everything is seeded, so reruns reproduce the committed tables and figures on the same library versions.
@@ -117,7 +117,3 @@ Platt (1999); Zadrozny and Elkan (2002); Niculescu-Mizil and Caruana (2005); Guo
 Vovk, Gammerman and Shafer (2005); Sadinle, Lei and Wasserman (2019); Romano, Sesia and Candes (2020);
 Tibshirani, Barber, Candes and Ramdas (2019); Angelopoulos and Bates (2021); Demsar (2006);
 Ovadia et al. (2019). Full citations are in the report.
-
-## License
-
-MIT, see [`LICENSE`](LICENSE).
